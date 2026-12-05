@@ -2,7 +2,7 @@
 
 Last handoff: 2026-12-04
 
-Version 1.0.0 is written, reviewed and documented, but not yet released. Contesta's final audit verdict on 2026-12-04 was **"Green and sound"**: 102/102 unit tests pass on PowerShell 7.6.10 and 5.1, PSScriptAnalyzer reports 0 findings, and all 22 of her mutations were caught. After that audit, the AlmaLinux default changed to the boot ISO (D7), checked by a single unit-runner run. The human confirmed both ISO file names and Pshelly's checkpoint and MAC-spoofing choices (D4). The human skips the Live tests: they will commit, push and run the script for real on `ZA-XPS-8940`, and report any issues (D8). No news means the run went fine.
+Version 1.0.0 is done. Contesta's final audit verdict on 2026-12-04 was "Green and sound": 102/102 unit tests on PowerShell 7.6.10 and 5.1, with 22/22 mutations caught. On 2026-12-04 the human ran the script for real on `ZA-XPS-8940`, and it "worked great". Both VMs exist and match the build sheet (read-only `Get-VM` check by the consultant: Gen 2, 4 vCPU/12 GB static and 2 vCPU/4 GB static, Standard checkpoints, automatic checkpoints off, nested virtualization on AlmaLinux only). The human is merging and publishing 1.0.0 to the PowerShell Gallery.
 
 ## Blocker
 
@@ -10,14 +10,13 @@ None.
 
 ## Next steps
 
-1. **If the human reports a problem from the real run:** reproduce it from their output. The result objects' `Status` and `Messages` and the OZOLogger entries say which step failed. Fix it with Pshelly, add a unit test that fails on the old code, and then run the Live set (command in KNOWLEDGE.md, elevated, with the human's go-ahead) before shipping the fix. The first things to suspect, since they were never verified live: `Set-VMFirmware -FirstBootDevice` with the DVD drive object, and an unexpected default vTPM.
-2. **If no problem is reported:** the human publishes to the Gallery: `Publish-Script -Path .\ozo-linux-lab-create-vms.ps1 -NuGetApiKey <key>`. The README's "is published to the PowerShell Gallery" is then true.
-3. Hand the VMs to Linny per the lab plan's to-do list (`~/Git/Orchestrator/claude/labs/ozo-linux-lab.md`): install the OSes, then test nested KVM and checkpoints.
+1. Nothing pending in this repo. If a bug is reported, fix it with Pshelly, add a unit test that fails on the old code, run the Live set (command in KNOWLEDGE.md, elevated, with the human's go-ahead), and bump the version and CHANGELOG while keeping backwards compatibility (see Project handoff rules in README.md).
+2. The lab itself continues in `~/Git/Orchestrator/claude/labs/ozo-linux-lab.md`: OS installs, then Linny's setup.
 
 ## Done but unverified
 
-- All Hyper-V behaviour is verified only against mocks until the human's real run.
-- The elevation refusals were verified only by flipping the condition in a copy, not in a real elevated session.
+- The `Tests/Live` set has never been run; the human's real run stood in for it (D8).
+- The elevation refusals were verified only by flipping the condition in a copy.
 - The stubs used when the Hyper-V module is missing are untested on a machine without Hyper-V.
 
 ## Open questions
