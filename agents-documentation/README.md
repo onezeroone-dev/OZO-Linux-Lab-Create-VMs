@@ -44,3 +44,5 @@ list, so keep it accurate and don't remove past contributors.
 - Commela: comments, comment-based help, README and CHANGELOG
 - Contesta: test audit and independent runs
 - Lawra: licensing, copyright and trademark review
+- Linny: Linux VM settings review for the merge (2026-12-05)
+- Dinny: operator-experience review for the merge (2026-12-05)
