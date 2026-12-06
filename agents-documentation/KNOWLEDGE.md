@@ -35,16 +35,11 @@ Labels: **Verified** (observed or tested, with evidence) · **Inferred**
 
 ## Pitfalls and fixes
 
-- **`-WhatIf` leaks into module functions:** running the script with `-WhatIf` passes WhatIf into `Test-OZOPath`, which then reports "not writable". The script calls it with `-WhatIf:$false`, so the writability probe creates and deletes a file even under -WhatIf (documented). **Verified** by Pshelly.
-- **Comment right after `#>`:** Get-Help appends it to `.NOTES`. Keep a blank line between them. A test pins `.NOTES` ending with "for details.". **Verified**.
-- **Pester mock parameter types:** the first mock of a command fixes its parameter types, so the fail-closed mocks remove the `FirstBootDevice` and `VMIntegrationService` types. **Verified** by Pshelly.
-- **Dot-sourcing inside `& { }`** rebinds script parameters to their defaults and shadows variables of the same name, which broke the Live `-Data HyperVSwitch` option. Capture values in other variables first. **Verified** by Contesta.
-- **`ForEach` variable shadowed by a mock parameter** (`$VMName -eq $VMName`) made a filter always pass. Use different names. **Verified** by Pshelly.
-- **Terminating vs non-terminating injections:** `throw` ignores `-ErrorAction`, so failure injections use `Write-Error`. An AST test checks for `-ErrorAction Stop` on all 19 Hyper-V and file calls. **Verified**.
+- This repo is superseded by OZO-Lab-Create-VMs, whose KNOWLEDGE.md is current. The general pitfalls first learned here are in `~/Git/Orchestrator/claude/knowledge/powershell-pitfalls.md` (moved 2026-12-05).
 - **Untested:** a declined `-Confirm` prompt (it needs a custom PSHost). It shares the Decline branch with -WhatIf, which is tested. Accepted by Contesta.
 - **Possibly fragile:** the UNC `-VHDXDir` test calls the real `Test-Path` on `\\ozo-unit-test.invalid\...`. It could be slow on some networks. **Hypothesis**.
 - `New-VM` probably adds no vTPM by default. **Inferred**; the Live test checks it.
-- Line endings: the files are LF in the working copy, and `core.autocrlf` is true. **Verified** 2026-12-04 by byte count. (A Git Bash `grep -c $'\r$'` check gave misleading results; count the bytes instead.)
+- Line endings: the files are LF in the working copy, and `core.autocrlf` is true. **Verified** 2026-12-04 by byte count.
 
 ## Developed expertise
 
@@ -53,6 +48,4 @@ Labels: **Verified** (observed or tested, with evidence) · **Inferred**
 
 ## Out-of-scope defects found
 
-- OZO-AD-Lab-Create-VMs calls `Test-OZOPath`, but its `#Requires` names only OZO; it works only because OZOFiles autoloads. **Verified** (Pshelly).
-- OZOFiles 1.1.0 `Test-OZOPath`: `$isWritable = $Item.IsReadOnly` for files looks inverted, and an empty directory reads as not readable. **Inferred** (Contesta, by reading).
-- Family licensing: "GNU Public License" in `ozo-ad-lab-create-vms.ps1:8` and `ozo-windows-installer-customizer.ps1:8`; holders are missing or inconsistent across OZO scripts and modules; "terms in" in `OZO.psd1:19` and `OZORegistry.psd1:19`; the Sonic "work product" line in sibling READMEs. **Verified** (Lawra survey).
+Moved on 2026-12-05 to the repos they belong to (see OZO-Lab-Create-VMs' KNOWLEDGE.md for where each went).
