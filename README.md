@@ -1,5 +1,8 @@
 # OZO Linux Lab Create VMs
 
+> [!WARNING]
+> **Deprecated.** This script is replaced by [OZO-Lab-Create-VMs](https://github.com/onezeroone-dev/OZO-Lab-Create-VMs) , which creates the VMs for both the AD lab (`-AD`) and the Linux lab (`-Linux`); see that repository for installation. This repository is archived and won't be updated.
+
 ## Description
 This script creates the two Hyper-V virtual machines (VMs) for the One Zero One Linux Lab: `OZO Linux Lab AlmaLinux` and `OZO Linux Lab Debian`. The lab is a disposable place to build, package and test Linux software, including ZFS backup tools, RPM and Debian packages, and kickstart installations. The script is for anyone who has already built the One Zero One [Active Directory lab series](https://onezeroone.dev/active-directory-lab-part-i-introduction/) environment on a Windows Hyper-V host and wants the Linux machines next to it.
 
